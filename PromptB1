@@ -1,0 +1,51 @@
+Prompt 01:
+Bạn là một Senior Business Analyst có 10 năm kinh nghiệm trong lĩnh vực FinTech và Ngân hàng số (Digital Banking). Bạn đã từng triển khai nhiều dự án eKYC và số hóa quy trình vận hành cho các ngân hàng lớn.
+
+Hãy lập một tài liệu Phân tích Hệ thống chi tiết cho dự án: "Số hóa hoàn toàn quy trình mở tài khoản qua eKYC" của Ngân hàng số ABC Bank.
+
+Mục tiêu cốt lõi của dự án: "Zero manual operation" – tự động hóa 100%, giảm thiểu tối đa hoặc không cần sự can thiệp của giao dịch viên/hậu kiểm (Back-office), tối ưu hóa trải nghiệm người dùng (UX) và đảm bảo tính tuân thủ pháp lý (Compliance).
+
+Hãy phân tích và trình bày tài liệu theo cấu trúc chuẩn sau đây (sử dụng ngôn ngữ chuyên ngành và định dạng Markdown rõ ràng):
+
+1. ACTORS (CÁC TÁC NHÂN THAM GIA HỆ THỐNG)
+- Xác định và mô tả vai trò của tất cả các tác nhân (bao gồm cả người dùng, hệ thống nội bộ của ngân hàng, và các bên thứ ba như hệ thống xác thực của Bộ Công An, OCR engine, Liveness Check core...).
+
+2. BUSINESS FLOW (LUỒNG NGHIỆP VỤ TỪNG BƯỚC)
+- Mô tả luồng nghiệp vụ chi tiết (End-to-End User Journey) từ lúc Khách hàng tải app -> Đăng ký -> Chụp CCCD -> Quét khuôn mặt -> Đối chiếu dữ liệu -> Cấp số tài khoản.
+- Phân tách rõ ràng: Luồng chuẩn (Happy Path) và các Luồng ngoại lệ/Lỗi thường gặp (Exception Paths như: ảnh mờ, fake khuôn mặt, trùng CMND/CCCD cũ...).
+
+3. FUNCTIONAL REQUIREMENTS (YÊU CẦU CHỨC NĂNG)
+- Phân rã thành các module chức năng cốt lõi (Ví dụ: Module OCR & Khai báo thông tin, Module Biometric Authentication, Module Fraud Detection, Module Account Generation & Core-Banking Integration...).
+- Với mỗi chức năng, nêu rõ hệ thống phải làm gì để đạt mục tiêu "Zero manual operation".
+
+4. NON-FUNCTIONAL REQUIREMENTS (YÊU CẦU PHI CHỨC NĂNG)
+- Security (Bảo mật): Mã hóa dữ liệu truyền tải/lưu trữ, phòng chống tấn công giả mạo (Spoofing/Deepfake), bảo mật dữ liệu cá nhân theo quy định.
+- Performance (Hiệu năng): Thời gian phản hồi (Response time) cho việc OCR và Liveness check là bao lâu? Khả năng chịu tải hệ thống (Concurrency).
+- Availability & Scalability: Độ sẵn sàng và khả năng mở rộng.
+
+5. ASSUMPTIONS & BUSINESS RULES (GIẢ ĐỊNH & QUY TẮC NGHIỆP VỤ)
+- Các quy tắc nghiệp vụ nghiêm ngặt của ngân hàng (Business Rules): Ví dụ như logic chấm điểm trùng khớp (Matching Score threshold) bao nhiêu % thì tự động pass? Quy tắc xử lý khi khách hàng đã có thông tin cũ tại ngân hàng? Khách hàng thuộc danh sách đen (Blacklist/PEP) xử lý thế nào?
+- Các giả định (Assumptions) về hạ tầng kỹ thuật và pháp lý để đạt được "Zero manual operation".
+
+Hãy trình bày một cách chuyên nghiệp, logic và đào sâu vào các bài toán kỹ thuật/nghiệp vụ thực tế của ngành ngân hàng.Tạo file phantich.md vào trong folder IT212_Session12
+Prompt 02:
+Dựa trên tài liệu phân tích hệ thống eKYC của ABC Bank vừa lập ở trên, bạn hãy tiếp tục đóng vai Senior Business Analyst và chuyển đổi các yêu cầu đó thành các tài liệu kỹ thuật (Artifacts) chi tiết sau đây.
+
+Lưu ý: Trình bày hoàn toàn bằng tiếng Việt, cấu trúc rõ ràng dưới dạng danh sách văn bản (plain text list), tuyệt đối KHÔNG sử dụng định dạng kẻ bảng.
+
+--- YÊU CẦU ĐẦU RA ---
+
+1. DANH SÁCH USER STORY
+Hãy viết các User Story bao phủ toàn bộ luồng nghiệp vụ từ phía Khách hàng và Hệ thống quản trị (nếu có).
+- Định dạng bắt buộc cho mỗi User Story:
+  * "Là một [Vai trò]... Tôi muốn [Hành động/Tính năng]... Để [Mục đích/Giá trị mang lại]..."
+  * Kèm theo "Tiêu chí nghiệm thu (Acceptance Criteria - AC)" rõ ràng cho từng Story (bao gồm cả trường hợp thành công và thất bại).
+
+2. DANH SÁCH USE CASE
+Hãy liệt kê và đặc tả các Use Case chính của hệ thống. Với mỗi Use Case, vui lòng chỉ rõ:
+- Tên Use Case.
+- Tác nhân chính (Primary Actor).
+- Tiền điều kiện (Pre-conditions).
+- Luồng sự kiện chính (Main Flow) - mô tả ngắn gọn các bước tương tác dạng danh sách thụt lề.
+- Hậu điều kiện (Post-conditions).
+Hãy thêm phần này vào cuối của file phantich.md
